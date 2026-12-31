@@ -3,485 +3,527 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>FraudShield AI — Enterprise Command Center</title>
+<title>FraudShield AI — Editorial 3D Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #fcf7fa;
-    --card: rgba(255, 255, 255, 0.86);
-    --border: #edd0df;
-    --plum: #5a1438;
-    --rose: #c91e6b;
-    --rose-soft: #fce8f2;
-    --muted: #7c566b;
+    --bg: #fdf7fa;
+    --surface: #ffffff;
+    --plum-dark: #220716;
+    --plum: #4d1031;
+    --rose: #db2777;
+    --rose-deep: #9d174d;
+    --rose-soft: #fce7f3;
+    --border: #f0cde0;
+    --muted: #785066;
     --safe: #0f766e;
     --warn: #b45309;
     --crit: #be123c;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    min-height: 100vh;
-    color: var(--plum);
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    background:
-      radial-gradient(900px 420px at 8% -5%, rgba(219, 39, 119, 0.14), transparent 60%),
-      radial-gradient(760px 440px at 95% 5%, rgba(131, 24, 67, 0.12), transparent 58%),
-      var(--bg);
+    color: var(--plum);
+    background: var(--bg);
     -webkit-font-smoothing: antialiased;
   }
-  .topbar {
-    max-width: 1220px;
-    margin: 20px auto 0;
-    padding: 14px 20px;
-    border-radius: 20px;
-    border: 1px solid var(--border);
-    background: rgba(255, 255, 255, 0.78);
+
+  /* Top Nav */
+  .nav-wrap {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(34, 7, 22, 0.92);
     backdrop-filter: blur(14px);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
-    box-shadow: 0 12px 34px rgba(90, 20, 56, 0.06);
+    border-bottom: 1px solid rgba(251, 207, 232, 0.16);
   }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand-title { font-weight: 800; font-size: 17px; letter-spacing: -0.02em; color: var(--plum); }
-  .brand-sub { font-size: 12px; color: var(--muted); }
-  .pill {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    padding: 6px 11px;
-    border-radius: 999px;
-    background: var(--rose-soft);
-    border: 1px solid #f4b8d5;
-    color: var(--plum);
-    font-weight: 700;
+  .nav {
+    max-width: 1180px; margin: 0 auto; padding: 12px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
   }
-  .wrap {
-    max-width: 1220px;
-    margin: 16px auto 34px;
-    padding: 0 16px;
-    display: grid;
-    gap: 18px;
-    grid-template-columns: 1.38fr 0.92fr;
+  .brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; }
+  .logo-3d-wrap { perspective: 600px; }
+  .logo-3d {
+    width: 44px; height: 44px;
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1);
+    filter: drop-shadow(0 8px 18px rgba(219, 39, 119, 0.45));
   }
-  .panel {
-    background: var(--card);
-    backdrop-filter: blur(14px);
-    border: 1px solid var(--border);
-    border-radius: 22px;
-    padding: 20px;
-    box-shadow: 0 18px 44px rgba(90, 20, 56, 0.07);
+  .brand:hover .logo-3d { transform: rotateY(24deg) rotateX(14deg) scale(1.06); }
+  .brand-name { font-weight: 800; letter-spacing: 0.08em; font-size: 15px; }
+  .nav-links { display: flex; gap: 22px; align-items: center; font-size: 13px; }
+  .nav-links a { color: #f9dce9; text-decoration: none; font-weight: 500; transition: color .2s; }
+  .nav-links a:hover { color: #fff; }
+  .nav-cta {
+    background: linear-gradient(135deg, #ec4899, #be185d);
+    color: #fff !important; padding: 9px 15px; border-radius: 9px; font-weight: 700;
+    box-shadow: 0 8px 20px rgba(219, 39, 119, 0.35);
   }
-  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  button {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    background: linear-gradient(135deg, #db2777, #9d174d);
+
+  /* Hero Editorial Banner */
+  .hero {
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(900px 420px at 80% 15%, rgba(236, 72, 153, 0.28), transparent 60%),
+      linear-gradient(135deg, #1d0613 0%, #3a0c26 55%, #5b133a 100%);
     color: #fff;
-    border: 0;
-    border-radius: 12px;
-    padding: 10px 16px;
-    font-weight: 700;
-    font-size: 13px;
-    cursor: pointer;
-    box-shadow: 0 8px 20px rgba(190, 24, 93, 0.24);
-    transition: transform .15s ease, box-shadow .15s ease;
+    padding: 54px 20px 88px;
   }
-  button:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(190, 24, 93, 0.32); }
-  button.sec {
-    background: #fff;
-    color: var(--plum);
-    border: 1px solid #e7b8cf;
-    box-shadow: none;
+  .hero-grid {
+    max-width: 1180px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 30px; align-items: center;
   }
-  button.ghost {
-    background: var(--rose-soft);
-    color: var(--rose);
-    border: 1px solid #f2b7d3;
-    box-shadow: none;
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em;
+    color: #fbcfe8; background: rgba(255,255,255,0.08); border: 1px solid rgba(251,207,232,0.22);
+    padding: 6px 12px; border-radius: 999px;
   }
-  .radar-wrap {
-    margin-top: 14px;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 1px solid #ebd0de;
-    background: linear-gradient(180deg, #240919 0%, #3a0f29 100%);
-    position: relative;
+  h1 {
+    font-family: 'Fraunces', Georgia, serif;
+    font-size: clamp(34px, 4.6vw, 54px);
+    line-height: 1.06; margin: 16px 0 14px; font-weight: 700; letter-spacing: -0.02em;
   }
-  canvas { display: block; width: 100%; height: 210px; }
-  .radar-tag {
-    position: absolute;
-    top: 10px;
-    left: 12px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: #fbcfe8;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(251, 207, 232, 0.22);
-    padding: 4px 9px;
-    border-radius: 999px;
-    letter-spacing: 0.04em;
+  .hero p { color: #f4d6e5; font-size: 15px; line-height: 1.65; max-width: 540px; margin: 0 0 24px; }
+  .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
+  button, .btn {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    border: 0; border-radius: 11px; padding: 11px 18px;
+    font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .btn-rose {
+    background: linear-gradient(135deg, #f472b6, #be185d);
+    color: #fff; box-shadow: 0 12px 26px rgba(219, 39, 119, 0.35);
+  }
+  .btn-glass {
+    background: rgba(255,255,255,0.1); color: #fff;
+    border: 1px solid rgba(255,255,255,0.24);
+  }
+  button:hover, .btn:hover { transform: translateY(-2px); }
+
+  /* 3D Floating Tiles */
+  .tiles-3d {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    perspective: 900px;
+  }
+  .tile-3d {
+    background: rgba(255,255,255,0.09);
+    border: 1px solid rgba(251,207,232,0.24);
+    border-radius: 18px; padding: 20px 14px; text-align: center;
+    backdrop-filter: blur(10px);
+    transform-style: preserve-3d;
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  .tile-3d.featured {
+    background: linear-gradient(160deg, rgba(244,114,182,0.34), rgba(157,23,77,0.52));
+    transform: translateY(-10px) rotateX(8deg);
+    box-shadow: 0 22px 38px rgba(0,0,0,0.35);
+  }
+  .tile-3d:hover { transform: translateY(-14px) rotateY(10deg) rotateX(8deg); }
+  .tile-ico { font-size: 26px; margin-bottom: 8px; }
+  .tile-lbl { font-size: 12px; font-weight: 700; color: #fff; }
+  .tile-sub { font-size: 10px; color: #f5cfe2; margin-top: 3px; }
+
+  /* Overlapping 3D Pillar Cards */
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  .pillars {
+    margin-top: -48px; position: relative; z-index: 10;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    perspective: 1000px;
+  }
+  .card-3d {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px; padding: 22px;
+    box-shadow: 0 18px 40px rgba(77, 16, 49, 0.08);
+    transform-style: preserve-3d;
+    transition: transform .3s ease, box-shadow .3s ease;
+  }
+  .card-3d:hover {
+    transform: translateY(-6px) rotateX(4deg) rotateY(-3deg);
+    box-shadow: 0 26px 52px rgba(157, 23, 77, 0.15);
+  }
+  .card-3d h3 { margin: 8px 0 6px; font-size: 16px; color: var(--plum); }
+  .card-3d p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.55; }
+  .badge-num {
+    display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 11px;
+    padding: 4px 9px; border-radius: 8px; background: var(--rose-soft); color: var(--rose-deep); font-weight: 700;
+  }
+
+  /* Command Center Section */
+  .section-head { margin: 44px 0 18px; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+  .section-head h2 { font-family: 'Fraunces', Georgia, serif; font-size: 30px; margin: 0; color: var(--plum); }
+  .section-head span { font-size: 13px; color: var(--muted); }
+
+  .cmd-grid { display: grid; grid-template-columns: 1.35fr 0.92fr; gap: 18px; }
+  .panel {
+    background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 20px;
+    box-shadow: 0 14px 36px rgba(77, 16, 49, 0.06);
+  }
+  .radar-box {
+    margin-top: 14px; border-radius: 16px; overflow: hidden; position: relative;
+    border: 1px solid #4c1332; background: linear-gradient(180deg, #1d0613, #370c24);
+  }
+  canvas { display: block; width: 100%; height: 205px; }
+  .radar-chip {
+    position: absolute; top: 10px; left: 12px;
+    font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #fbcfe8;
+    background: rgba(255,255,255,0.09); border: 1px solid rgba(251,207,232,0.22);
+    padding: 4px 10px; border-radius: 999px;
   }
   .lane {
-    position: relative;
-    height: 74px;
-    margin-top: 12px;
-    border-radius: 14px;
-    background: linear-gradient(90deg, #fff5fa, #fdf2f8, #fff5fa);
-    border: 1px solid #f0c6dc;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 14px;
+    position: relative; height: 70px; margin-top: 12px; border-radius: 14px;
+    background: linear-gradient(90deg, #fff5fa, #fce8f3, #fff5fa);
+    border: 1px solid #f2c9df; overflow: hidden;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 14px;
   }
   .station {
-    z-index: 2;
-    background: #fff;
-    border: 1px solid #ebb8d1;
-    color: var(--plum);
-    font-size: 11px;
-    font-weight: 700;
-    padding: 6px 10px;
-    border-radius: 10px;
-    box-shadow: 0 4px 12px rgba(90, 20, 56, 0.05);
+    z-index: 2; background: #fff; border: 1px solid #e9b4d0; color: var(--plum);
+    font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 10px;
   }
   .pkt {
-    position: absolute;
-    top: 28px;
-    left: 68px;
-    width: 18px;
-    height: 18px;
-    border-radius: 999px;
-    box-shadow: 0 0 0 6px rgba(219, 39, 119, 0.16);
-    transition: transform 1.15s cubic-bezier(.22,.8,.36,1), opacity .35s ease;
-    z-index: 3;
+    position: absolute; top: 26px; left: 66px; width: 18px; height: 18px; border-radius: 999px;
+    box-shadow: 0 0 0 6px rgba(219, 39, 119, 0.18);
+    transition: transform 1.15s cubic-bezier(.22,.8,.36,1), opacity .35s ease; z-index: 3;
   }
-  .pkt.go { transform: translateX(820px); }
-  .kpis {
-    margin-top: 14px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-  }
-  .kpi {
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: #fff;
-    border: 1px solid #f0d2e1;
-  }
-  .kpi-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
-  .kpi-val { font-size: 28px; font-weight: 800; margin-top: 2px; }
+  .pkt.go { transform: translateX(800px); }
+
+  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  .kpi { border: 1px solid #f2d4e4; border-radius: 14px; padding: 12px; background: #fffafd; }
+  .kpi-l { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+  .kpi-v { font-size: 26px; font-weight: 800; margin-top: 2px; }
   .high { color: var(--crit); } .med { color: var(--warn); } .low { color: var(--safe); }
-  .feed { margin-top: 12px; display: flex; flex-direction: column; gap: 7px; max-height: 162px; overflow: auto; }
-  .feed-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-size: 12px;
-    padding: 8px 12px;
-    border-radius: 11px;
-    background: #fff;
-    border: 1px solid #f2d7e5;
+
+  .feed { margin-top: 12px; display: flex; flex-direction: column; gap: 7px; max-height: 155px; overflow: auto; }
+  .feed-row {
+    display: flex; justify-content: space-between; align-items: center; font-size: 12px;
+    padding: 8px 12px; border-radius: 11px; background: #fdf4f9; border: 1px solid #f2d2e3;
   }
-  code, .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #831843; }
-  h3 { margin: 0 0 12px; font-size: 15px; color: var(--plum); letter-spacing: -0.01em; }
+  code, .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--rose-deep); }
+
   label { display: block; font-size: 12px; color: var(--muted); margin-top: 10px; }
   input[type=range] { width: 100%; accent-color: var(--rose); margin-top: 4px; }
   .sim-box {
-    margin-top: 14px;
-    padding: 14px;
-    background: linear-gradient(180deg, #fff5fa, #ffeef6);
-    border: 1px solid #f3bed8;
-    border-radius: 15px;
+    margin-top: 14px; padding: 14px; border-radius: 15px;
+    background: linear-gradient(180deg, #fff4fa, #ffe9f4); border: 1px solid #f2bdd8;
   }
+  .btn-sec { background: var(--rose-soft); color: var(--rose-deep); border: 1px solid #f0b6d4; }
+  .btn-out { background: #fff; color: var(--plum); border: 1px solid #e6b8cf; }
+
+  /* How We Work Strip */
+  .steps {
+    margin: 26px 0 56px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  }
+  .step {
+    background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+    position: relative;
+  }
+  .step-n { font-family: 'Fraunces', serif; font-size: 28px; color: var(--rose); font-weight: 700; }
+
   @media (max-width: 960px) {
-    .wrap { grid-template-columns: 1fr; }
-    .kpis { grid-template-columns: 1fr; }
+    .hero-grid, .pillars, .cmd-grid, .steps { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
   }
 </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <svg width="40" height="40" viewBox="0 0 44 44" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="fsGrad" x1="4" y1="3" x2="40" y2="41" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#ec4899"/>
-            <stop offset="55%" stop-color="#be185d"/>
-            <stop offset="100%" stop-color="#500724"/>
-          </linearGradient>
-        </defs>
-        <path d="M22 3L37 9.5V21.8C37 31.4 30.6 38.9 22 41.5C13.4 38.9 7 31.4 7 21.8V9.5L22 3Z" fill="url(#fsGrad)"/>
-        <path d="M15.5 22.5L20 27L29 17.5" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <div>
-        <div class="brand-title">FraudShield AI</div>
-        <div class="brand-sub">Rose-Plum Editorial • Enterprise Risk Switch</div>
+  <header class="nav-wrap">
+    <nav class="nav">
+      <a class="brand" href="#">
+        <div class="logo-3d-wrap">
+          <svg class="logo-3d" viewBox="0 0 48 48" fill="none">
+            <defs>
+              <linearGradient id="gShield" x1="4" y1="3" x2="44" y2="45" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#f9a8d4"/>
+                <stop offset="45%" stop-color="#db2777"/>
+                <stop offset="100%" stop-color="#500724"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 3L41 10.5V23.5C41 34.4 33.8 42.7 24 45.5C14.2 42.7 7 34.4 7 23.5V10.5L24 3Z" fill="url(#gShield)" stroke="#fbcfe8" stroke-width="1.4"/>
+            <path d="M24 11V37M14 19.5C14 15.5 34 15.5 34 22.5C34 28.5 14 27.5 14 33.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="brand-name">FRAUDSHIELD AI</span>
+      </a>
+      <div class="nav-links">
+        <a href="#pillars">Architecture</a>
+        <a href="#command">Command Center</a>
+        <a href="#workflow">How It Works</a>
+        <a class="nav-cta" href="#command" onclick="runTxn(true)">Live Threat Test</a>
       </div>
-    </div>
-    <div class="row">
-      <span class="pill" id="latency">SLA: -- ms</span>
-      <span class="pill">SHA-256 CHAINED</span>
-    </div>
+    </nav>
   </header>
 
-  <main class="wrap">
-    <section class="panel">
-      <div class="row">
-        <button onclick="runTxn(true)">Simulate Attack</button>
-        <button class="sec" onclick="runTxn(false)">Simulate Normal</button>
-        <button class="ghost" id="streamBtn" onclick="toggleStream()">Start Auto-Stream</button>
-        <span id="reasons" style="margin-left:auto;color:var(--muted);font-size:12px">Standby • Ready for live stream</span>
-      </div>
-
-      <div class="radar-wrap">
-        <span class="radar-tag">GLOBAL PAYMENT CORRIDORS • LIVE ARC TELEMETRY</span>
-        <canvas id="radar" width="760" height="210"></canvas>
-      </div>
-
-      <div class="lane" id="lane">
-        <div class="station">UPI / Card</div>
-        <div class="station">Rules Engine</div>
-        <div class="station">IsolationForest</div>
-        <div class="station">Audit Chain</div>
-      </div>
-
-      <div class="kpis">
-        <div class="kpi">
-          <div class="kpi-lbl">Risk Score</div>
-          <div id="score" class="kpi-val low">0</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-lbl">Decision</div>
-          <div id="verdict" class="kpi-val" style="font-size:20px;line-height:36px">STANDBY</div>
-        </div>
-        <div class="kpi">
-          <div class="kpi-lbl">Chain Head</div>
-          <div id="hashShort" class="kpi-val mono" style="font-size:15px;line-height:36px">GENESIS</div>
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">FITCS × NIRMAAN AI • ROSE-PLUM EDITORIAL</span>
+        <h1>Real-Time Fraud Defense &amp; Audit Intelligence</h1>
+        <p>Hybrid rules, IsolationForest anomaly scoring, counterfactual What-If sliders, and tamper-evident SHA-256 audit chains—built for sub-50ms payment switches.</p>
+        <div class="btn-row">
+          <button class="btn-rose" onclick="runTxn(true)">Simulate Attack</button>
+          <a class="btn btn-glass" href="#command">Open Command Center</a>
         </div>
       </div>
+      <div class="tiles-3d">
+        <div class="tile-3d">
+          <div class="tile-ico">⚡</div>
+          <div class="tile-lbl">Rules Switch</div>
+          <div class="tile-sub">Velocity &amp; Geo</div>
+        </div>
+        <div class="tile-3d featured">
+          <div class="tile-ico">🛡️</div>
+          <div class="tile-lbl">IsoForest ML</div>
+          <div class="tile-sub">Zero-Day Outliers</div>
+        </div>
+        <div class="tile-3d">
+          <div class="tile-ico">⛓️</div>
+          <div class="tile-lbl">Hash Chain</div>
+          <div class="tile-sub">SHA-256 Proof</div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <div class="feed" id="feed"></div>
+  <main class="container">
+    <section id="pillars" class="pillars">
+      <div class="card-3d">
+        <span class="badge-num">01 / HYBRID ENGINE</span>
+        <h3>Deterministic + ML Scoring</h3>
+        <p>Combines instant velocity/night rules with IsolationForest anomaly detection to explain every risk decision clearly.</p>
+      </div>
+      <div class="card-3d">
+        <span class="badge-num">02 / POLICY LAB</span>
+        <h3>Counterfactual &amp; Thresholds</h3>
+        <p>Test What-If shifts and tune block thresholds to balance fraud capture against genuine user false positives.</p>
+      </div>
+      <div class="card-3d">
+        <span class="badge-num">03 / COMPLIANCE</span>
+        <h3>Tamper-Evident Audit Log</h3>
+        <p>Every decision links <code>prev_hash</code> and <code>entry_hash</code> in <code>logs/audit.jsonl</code> with one-command chain verification.</p>
+      </div>
     </section>
 
-    <aside class="panel">
-      <h3>Counterfactual "What-If" Simulator</h3>
-      <label>Amount: <strong id="amtLbl">₹65,000</strong></label>
-      <input id="amt" type="range" min="500" max="150000" step="500" value="65000" oninput="recalc()">
-      <label>Velocity (txns/hr): <strong id="velLbl">6</strong></label>
-      <input id="vel" type="range" min="1" max="12" value="6" oninput="recalc()">
-      <div class="row" style="margin-top:10px">
-        <label style="margin:0"><input id="loc" type="checkbox" checked onchange="recalc()"> New Location</label>
-        <label style="margin:0"><input id="night" type="checkbox" checked onchange="recalc()"> Night (00–04h)</label>
+    <section id="command">
+      <div class="section-head">
+        <div>
+          <h2>Live Command Center</h2>
+          <span>Animated corridor radar, packet flow, SLA telemetry, and What-If controls</span>
+        </div>
+        <span class="badge-num" id="latency">SLA: -- ms</span>
       </div>
 
-      <div class="sim-box">
-        <div style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase">Simulated Counterfactual Score</div>
-        <div id="simScore" style="font-size:30px;font-weight:800;margin-top:2px">--</div>
-        <div id="hashPreview" style="margin-top:6px;word-break:break-all"><code>chain: GENESIS_0000</code></div>
-      </div>
+      <div class="cmd-grid">
+        <div class="panel">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button class="btn-rose" onclick="runTxn(true)">Simulate Attack</button>
+            <button class="btn-out" onclick="runTxn(false)">Simulate Normal</button>
+            <button class="btn-sec" id="streamBtn" onclick="toggleStream()">Start Auto-Stream</button>
+            <span id="reasons" style="margin-left:auto;font-size:12px;color:var(--muted)">Standby • Ready</span>
+          </div>
 
-      <div class="sim-box">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <strong style="color:var(--plum);font-size:13px">Block Threshold Policy</strong>
-          <span id="thrVal" class="mono" style="font-weight:700;color:var(--rose)">70</span>
+          <div class="radar-box">
+            <span class="radar-chip">CORRIDOR RADAR • MUM / DEL / BLR / LON / SGP</span>
+            <canvas id="radar" width="760" height="205"></canvas>
+          </div>
+
+          <div class="lane" id="lane">
+            <div class="station">UPI / Card</div>
+            <div class="station">Rules</div>
+            <div class="station">IsoForest</div>
+            <div class="station">Audit Chain</div>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi">
+              <div class="kpi-l">Risk Score</div>
+              <div id="score" class="kpi-v low">0</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-l">Decision</div>
+              <div id="verdict" class="kpi-v" style="font-size:20px;line-height:34px">STANDBY</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-l">Chain Head</div>
+              <div id="hashShort" class="kpi-v mono" style="font-size:15px;line-height:34px">GENESIS</div>
+            </div>
+          </div>
+
+          <div class="feed" id="feed"></div>
         </div>
-        <input id="thr" type="range" min="40" max="95" step="5" value="70" oninput="updatePolicy()">
-        <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:8px">
-          <span>Fraud Caught: <strong id="caughtLbl">88%</strong></span>
-          <span>False Positives: <strong id="fpLbl">6%</strong></span>
-        </div>
+
+        <aside class="panel">
+          <h3 style="margin:0 0 6px;color:var(--plum)">Counterfactual "What-If"</h3>
+          <label>Amount: <strong id="amtLbl">₹65,000</strong></label>
+          <input id="amt" type="range" min="500" max="150000" step="500" value="65000" oninput="recalc()">
+          <label>Velocity (txns/hr): <strong id="velLbl">6</strong></label>
+          <input id="vel" type="range" min="1" max="12" value="6" oninput="recalc()">
+          <div style="display:flex;gap:14px;margin-top:10px;flex-wrap:wrap">
+            <label style="margin:0"><input id="loc" type="checkbox" checked onchange="recalc()"> New Location</label>
+            <label style="margin:0"><input id="night" type="checkbox" checked onchange="recalc()"> Night (00–04h)</label>
+          </div>
+
+          <div class="sim-box">
+            <div style="font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase">Simulated Score</div>
+            <div id="simScore" style="font-size:30px;font-weight:800;margin-top:2px">--</div>
+            <div id="hashPreview" style="margin-top:6px;word-break:break-all"><code>chain: GENESIS_0000</code></div>
+          </div>
+
+          <div class="sim-box">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:13px;color:var(--plum)">Block Threshold Policy</strong>
+              <span id="thrVal" class="mono" style="font-weight:700">70</span>
+            </div>
+            <input id="thr" type="range" min="40" max="95" step="5" value="70" oninput="updatePolicy()">
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:8px">
+              <span>Fraud Caught: <strong id="caughtLbl">88%</strong></span>
+              <span>False Positives: <strong id="fpLbl">6%</strong></span>
+            </div>
+          </div>
+        </aside>
       </div>
-    </aside>
+    </section>
+
+    <section id="workflow" class="steps">
+      <div class="step">
+        <div class="step-n">01</div>
+        <h3 style="margin:6px 0 4px">Ingest &amp; Score</h3>
+        <p style="margin:0;font-size:13px;color:var(--muted)">FastAPI evaluates rules + IsolationForest and streams corridor telemetry.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">02</div>
+        <h3 style="margin:6px 0 4px">Simulate &amp; Tune</h3>
+        <p style="margin:0;font-size:13px;color:var(--muted)">Analysts inspect What-If reversals and threshold trade-offs in real time.</p>
+      </div>
+      <div class="step">
+        <div class="step-n">03</div>
+        <h3 style="margin:6px 0 4px">Verify Chain</h3>
+        <p style="margin:0;font-size:13px;color:var(--muted)">Every verdict appends to the SHA-256 hash chain for audit proof.</p>
+      </div>
+    </section>
   </main>
 
 <script>
 const API = "http://127.0.0.1:8000/score";
-let prevHash = "GENESIS_0000";
-let streamTimer = null;
+let prevHash = "GENESIS_0000", streamTimer = null;
 
-// Canvas Network Radar
 const canvas = document.getElementById("radar");
 const ctx = canvas.getContext("2d");
 const nodes = [
-  { name: "MUM", x: 150, y: 118 },
-  { name: "DEL", x: 295, y: 66 },
-  { name: "BLR", x: 335, y: 156 },
-  { name: "LON", x: 525, y: 74 },
-  { name: "SGP", x: 635, y: 138 }
+  { name: "MUM", x: 145, y: 116 }, { name: "DEL", x: 295, y: 64 },
+  { name: "BLR", x: 335, y: 156 }, { name: "LON", x: 525, y: 74 }, { name: "SGP", x: 635, y: 138 }
 ];
 const arcs = [];
-
-function spawnArc(isAttack) {
+function spawnArc(attack) {
   const a = Math.floor(Math.random() * nodes.length);
   let b = Math.floor(Math.random() * nodes.length);
   if (a === b) b = (a + 1) % nodes.length;
-  arcs.push({ from: nodes[a], to: nodes[b], t: 0, attack: isAttack });
+  arcs.push({ from: nodes[a], to: nodes[b], t: 0, attack });
 }
-
 function drawRadar() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = "rgba(251, 207, 232, 0.08)";
-  ctx.lineWidth = 1;
-  for (let x = 0; x < canvas.width; x += 48) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
-  }
-  for (let y = 0; y < canvas.height; y += 42) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
-  }
-
+  ctx.strokeStyle = "rgba(251,207,232,0.08)";
+  for (let x = 0; x < canvas.width; x += 48) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,canvas.height); ctx.stroke(); }
+  for (let y = 0; y < canvas.height; y += 42) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(canvas.width,y); ctx.stroke(); }
   for (let i = arcs.length - 1; i >= 0; i--) {
-    const ar = arcs[i];
-    ar.t += 0.022;
-    const mx = (ar.from.x + ar.to.x) / 2;
-    const my = Math.min(ar.from.y, ar.to.y) - 42;
-    const color = ar.attack ? "#fb7185" : "#34d399";
-
-    ctx.beginPath();
-    ctx.moveTo(ar.from.x, ar.from.y);
-    ctx.quadraticCurveTo(mx, my, ar.to.x, ar.to.y);
-    ctx.strokeStyle = ar.attack ? "rgba(251,113,133,0.45)" : "rgba(52,211,153,0.35)";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
+    const ar = arcs[i]; ar.t += 0.022;
+    const mx = (ar.from.x + ar.to.x)/2, my = Math.min(ar.from.y, ar.to.y) - 42;
+    ctx.beginPath(); ctx.moveTo(ar.from.x, ar.from.y); ctx.quadraticCurveTo(mx, my, ar.to.x, ar.to.y);
+    ctx.strokeStyle = ar.attack ? "rgba(251,113,133,0.48)" : "rgba(52,211,153,0.36)";
+    ctx.lineWidth = 2; ctx.stroke();
     const u = Math.min(ar.t, 1);
-    const px = (1 - u) * (1 - u) * ar.from.x + 2 * (1 - u) * u * mx + u * u * ar.to.x;
-    const py = (1 - u) * (1 - u) * ar.from.y + 2 * (1 - u) * u * my + u * u * ar.to.y;
-    ctx.beginPath();
-    ctx.arc(px, py, 4.5, 0, Math.PI * 2);
-    ctx.fillStyle = color;
-    ctx.fill();
-
+    const px = (1-u)*(1-u)*ar.from.x + 2*(1-u)*u*mx + u*u*ar.to.x;
+    const py = (1-u)*(1-u)*ar.from.y + 2*(1-u)*u*my + u*u*ar.to.y;
+    ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI*2);
+    ctx.fillStyle = ar.attack ? "#fb7185" : "#34d399"; ctx.fill();
     if (ar.t >= 1.15) arcs.splice(i, 1);
   }
-
   for (const n of nodes) {
-    ctx.beginPath();
-    ctx.arc(n.x, n.y, 6, 0, Math.PI * 2);
-    ctx.fillStyle = "#f472b6";
-    ctx.fill();
-    ctx.font = "600 11px 'JetBrains Mono', monospace";
-    ctx.fillStyle = "#fce7f3";
+    ctx.beginPath(); ctx.arc(n.x, n.y, 6, 0, Math.PI*2); ctx.fillStyle = "#f472b6"; ctx.fill();
+    ctx.font = "600 11px 'JetBrains Mono', monospace"; ctx.fillStyle = "#fce7f3";
     ctx.fillText(n.name, n.x - 12, n.y + 20);
   }
   requestAnimationFrame(drawRadar);
 }
-drawRadar();
-spawnArc(false);
-spawnArc(true);
+drawRadar(); spawnArc(false); spawnArc(true);
 
 async function sha256(str) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("").slice(0,16);
 }
-
 function launchPacket(score) {
   const lane = document.getElementById("lane");
-  const pkt = document.createElement("div");
-  pkt.className = "pkt";
+  const pkt = document.createElement("div"); pkt.className = "pkt";
   pkt.style.background = score >= 70 ? "#e11d48" : score >= 40 ? "#d97706" : "#0d9488";
   lane.appendChild(pkt);
   requestAnimationFrame(() => requestAnimationFrame(() => pkt.classList.add("go")));
-  setTimeout(() => { pkt.style.opacity = "0"; }, 1100);
+  setTimeout(() => pkt.style.opacity = "0", 1100);
   setTimeout(() => pkt.remove(), 1500);
 }
-
 function pushFeed(txnId, amount, score, verdict, hash) {
   const feed = document.getElementById("feed");
   const color = score >= 70 ? "#be123c" : score >= 40 ? "#b45309" : "#0f766e";
-  const row = document.createElement("div");
-  row.className = "feed-item";
+  const row = document.createElement("div"); row.className = "feed-row";
   row.innerHTML = <span><strong></strong> • ₹</span><span style="color:;font-weight:700"> </span><code>#</code>;
   feed.prepend(row);
   while (feed.children.length > 5) feed.removeChild(feed.lastChild);
 }
-
 async function runTxn(attack) {
-  const txnId = "TXN-" + Math.floor(10000 + Math.random() * 90000);
-  const amount = attack ? Math.floor(55000 + Math.random() * 45000) : Math.floor(300 + Math.random() * 2200);
-  const payload = {
-    transaction_id: txnId,
-    amount,
-    hour: attack ? 2 : 15,
-    tx_count_last_hour: attack ? 7 : 1,
-    is_new_location: attack
-  };
+  const txnId = "TXN-" + Math.floor(10000 + Math.random()*90000);
+  const amount = attack ? Math.floor(55000 + Math.random()*45000) : Math.floor(300 + Math.random()*2200);
+  const payload = { transaction_id: txnId, amount, hour: attack ? 2 : 15, tx_count_last_hour: attack ? 7 : 1, is_new_location: attack };
   const t0 = performance.now();
   let data, ms;
   try {
-    const res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-    data = await res.json();
-    ms = (performance.now() - t0).toFixed(1);
-  } catch (e) {
-    ms = (11 + Math.random() * 14).toFixed(1);
-    const s = attack ? Math.floor(78 + Math.random() * 19) : Math.floor(5 + Math.random() * 17);
-    data = {
-      risk_score: s,
-      risk_level: s >= 70 ? "HIGH" : s >= 40 ? "MEDIUM" : "LOW",
-      reasons: attack ? ["High velocity", "Night spike", "Geo mismatch"] : ["Normal merchant"]
-    };
+    const res = await fetch(API, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload) });
+    data = await res.json(); ms = (performance.now() - t0).toFixed(1);
+  } catch {
+    ms = (11 + Math.random()*14).toFixed(1);
+    const s = attack ? Math.floor(78 + Math.random()*19) : Math.floor(5 + Math.random()*17);
+    data = { risk_score: s, risk_level: s >= 70 ? "HIGH" : s >= 40 ? "MEDIUM" : "LOW", reasons: attack ? ["High velocity","Night spike","Geo mismatch"] : ["Normal merchant"] };
   }
   const s = data.risk_score ?? 0;
   const verdict = (data.risk_level || (s >= 70 ? "HIGH" : s >= 40 ? "MEDIUM" : "LOW")).toUpperCase();
-  spawnArc(s >= 70);
-  launchPacket(s);
+  spawnArc(s >= 70); launchPacket(s);
   document.getElementById("latency").textContent = "SLA: " + ms + " ms";
-  const el = document.getElementById("score");
-  el.textContent = s;
-  el.className = "kpi-val " + (s >= 70 ? "high" : s >= 40 ? "med" : "low");
+  const el = document.getElementById("score"); el.textContent = s;
+  el.className = "kpi-v " + (s >= 70 ? "high" : s >= 40 ? "med" : "low");
   document.getElementById("verdict").textContent = verdict;
   document.getElementById("reasons").textContent = (data.reasons || []).join(" • ") || "Clean pattern";
   prevHash = await sha256(prevHash + txnId + s);
-  document.getElementById("hashShort").textContent = prevHash.slice(0, 8);
+  document.getElementById("hashShort").textContent = prevHash.slice(0,8);
   document.getElementById("hashPreview").innerHTML = "<code>chain: " + prevHash + "</code>";
-  pushFeed(txnId, amount, s, verdict, prevHash.slice(0, 8));
+  pushFeed(txnId, amount, s, verdict, prevHash.slice(0,8));
 }
-
 function toggleStream() {
   const btn = document.getElementById("streamBtn");
-  if (streamTimer) {
-    clearInterval(streamTimer);
-    streamTimer = null;
-    btn.textContent = "Start Auto-Stream";
-    return;
-  }
-  btn.textContent = "Stop Stream";
-  runTxn(Math.random() < 0.35);
+  if (streamTimer) { clearInterval(streamTimer); streamTimer = null; btn.textContent = "Start Auto-Stream"; return; }
+  btn.textContent = "Stop Stream"; runTxn(Math.random() < 0.35);
   streamTimer = setInterval(() => runTxn(Math.random() < 0.35), 1700);
 }
-
 function recalc() {
-  const amt = +document.getElementById("amt").value;
-  const vel = +document.getElementById("vel").value;
-  const loc = document.getElementById("loc").checked;
-  const night = document.getElementById("night").checked;
+  const amt = +document.getElementById("amt").value, vel = +document.getElementById("vel").value;
+  const loc = document.getElementById("loc").checked, night = document.getElementById("night").checked;
   document.getElementById("amtLbl").textContent = "₹" + amt.toLocaleString("en-IN");
   document.getElementById("velLbl").textContent = vel;
   let s = 5;
   if (amt > 50000) s += 35; else if (amt > 15000) s += 15;
   if (vel >= 5) s += 25; else if (vel >= 3) s += 10;
-  if (loc) s += 20;
-  if (night) s += 15;
+  if (loc) s += 20; if (night) s += 15;
   s = Math.min(100, s);
-  const el = document.getElementById("simScore");
-  el.textContent = s + " / 100";
+  const el = document.getElementById("simScore"); el.textContent = s + " / 100";
   el.style.color = s >= 70 ? "#be123c" : s >= 40 ? "#b45309" : "#0f766e";
 }
-
 function updatePolicy() {
   const thr = +document.getElementById("thr").value;
   document.getElementById("thrVal").textContent = thr;
-  const caught = Math.max(45, Math.min(99, Math.round(118 - thr * 0.42)));
-  const fp = Math.max(1, Math.min(35, Math.round((100 - thr) * 0.45 - 6)));
-  document.getElementById("caughtLbl").textContent = caught + "%";
-  document.getElementById("fpLbl").textContent = fp + "%";
+  document.getElementById("caughtLbl").textContent = Math.max(45, Math.min(99, Math.round(118 - thr * 0.42))) + "%";
+  document.getElementById("fpLbl").textContent = Math.max(1, Math.min(35, Math.round((100 - thr) * 0.45 - 6))) + "%";
 }
-
-recalc();
-updatePolicy();
+recalc(); updatePolicy();
 </script>
 </body>
 </html>
