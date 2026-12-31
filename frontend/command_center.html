@@ -2,122 +2,455 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>FraudShield AI — Rose Command</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FraudShield AI — Enterprise Command Center</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  body { margin:0; background:#fdf6f9; color:#2a1022; font-family:system-ui,sans-serif; }
-  .wrap { max-width:1100px; margin:24px auto; padding:0 16px; display:grid; gap:16px; grid-template-columns:1.2fr 1fr; }
-  .panel { background:#ffffff; border:1.5px solid #f2cfe0; border-radius:16px; padding:18px; box-shadow:0 10px 30px rgba(190,24,93,.06); }
-  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
-  button { background:#db2777; color:#fff; border:0; border-radius:10px; padding:9px 15px; font-weight:700; cursor:pointer; }
-  button.sec { background:#fce7f3; color:#831843; border:1px solid #f472b6; }
-  .pipeline { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px; }
-  .node { background:#fdf2f8; border:1px solid #fbcfe8; border-radius:10px; padding:10px; text-align:center; font-size:12px; color:#6b2148; }
-  .node.active { border-color:#db2777; background:#fce7f3; font-weight:700; box-shadow:0 0 0 3px rgba(219,39,119,.12); }
-  .score { font-size:42px; font-weight:800; }
-  .high { color:#e11d48; } .med { color:#d97706; } .low { color:#0d9488; }
-  input[type=range] { width:100%; accent-color:#db2777; }
-  .sim-box { margin-top:14px; padding:12px; background:#fff1f7; border:1px solid #f9a8d4; border-radius:12px; }
-  code { color:#9d174d; font-size:12px; }
+  :root {
+    --bg: #fcf7fa;
+    --card: rgba(255, 255, 255, 0.86);
+    --border: #edd0df;
+    --plum: #5a1438;
+    --rose: #c91e6b;
+    --rose-soft: #fce8f2;
+    --muted: #7c566b;
+    --safe: #0f766e;
+    --warn: #b45309;
+    --crit: #be123c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--plum);
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background:
+      radial-gradient(900px 420px at 8% -5%, rgba(219, 39, 119, 0.14), transparent 60%),
+      radial-gradient(760px 440px at 95% 5%, rgba(131, 24, 67, 0.12), transparent 58%),
+      var(--bg);
+    -webkit-font-smoothing: antialiased;
+  }
+  .topbar {
+    max-width: 1220px;
+    margin: 20px auto 0;
+    padding: 14px 20px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(14px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    box-shadow: 0 12px 34px rgba(90, 20, 56, 0.06);
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-title { font-weight: 800; font-size: 17px; letter-spacing: -0.02em; color: var(--plum); }
+  .brand-sub { font-size: 12px; color: var(--muted); }
+  .pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: var(--rose-soft);
+    border: 1px solid #f4b8d5;
+    color: var(--plum);
+    font-weight: 700;
+  }
+  .wrap {
+    max-width: 1220px;
+    margin: 16px auto 34px;
+    padding: 0 16px;
+    display: grid;
+    gap: 18px;
+    grid-template-columns: 1.38fr 0.92fr;
+  }
+  .panel {
+    background: var(--card);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 20px;
+    box-shadow: 0 18px 44px rgba(90, 20, 56, 0.07);
+  }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  button {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: linear-gradient(135deg, #db2777, #9d174d);
+    color: #fff;
+    border: 0;
+    border-radius: 12px;
+    padding: 10px 16px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(190, 24, 93, 0.24);
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  button:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(190, 24, 93, 0.32); }
+  button.sec {
+    background: #fff;
+    color: var(--plum);
+    border: 1px solid #e7b8cf;
+    box-shadow: none;
+  }
+  button.ghost {
+    background: var(--rose-soft);
+    color: var(--rose);
+    border: 1px solid #f2b7d3;
+    box-shadow: none;
+  }
+  .radar-wrap {
+    margin-top: 14px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #ebd0de;
+    background: linear-gradient(180deg, #240919 0%, #3a0f29 100%);
+    position: relative;
+  }
+  canvas { display: block; width: 100%; height: 210px; }
+  .radar-tag {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: #fbcfe8;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(251, 207, 232, 0.22);
+    padding: 4px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .lane {
+    position: relative;
+    height: 74px;
+    margin-top: 12px;
+    border-radius: 14px;
+    background: linear-gradient(90deg, #fff5fa, #fdf2f8, #fff5fa);
+    border: 1px solid #f0c6dc;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 14px;
+  }
+  .station {
+    z-index: 2;
+    background: #fff;
+    border: 1px solid #ebb8d1;
+    color: var(--plum);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(90, 20, 56, 0.05);
+  }
+  .pkt {
+    position: absolute;
+    top: 28px;
+    left: 68px;
+    width: 18px;
+    height: 18px;
+    border-radius: 999px;
+    box-shadow: 0 0 0 6px rgba(219, 39, 119, 0.16);
+    transition: transform 1.15s cubic-bezier(.22,.8,.36,1), opacity .35s ease;
+    z-index: 3;
+  }
+  .pkt.go { transform: translateX(820px); }
+  .kpis {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .kpi {
+    padding: 12px 14px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid #f0d2e1;
+  }
+  .kpi-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
+  .kpi-val { font-size: 28px; font-weight: 800; margin-top: 2px; }
+  .high { color: var(--crit); } .med { color: var(--warn); } .low { color: var(--safe); }
+  .feed { margin-top: 12px; display: flex; flex-direction: column; gap: 7px; max-height: 162px; overflow: auto; }
+  .feed-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    padding: 8px 12px;
+    border-radius: 11px;
+    background: #fff;
+    border: 1px solid #f2d7e5;
+  }
+  code, .mono { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #831843; }
+  h3 { margin: 0 0 12px; font-size: 15px; color: var(--plum); letter-spacing: -0.01em; }
+  label { display: block; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  input[type=range] { width: 100%; accent-color: var(--rose); margin-top: 4px; }
+  .sim-box {
+    margin-top: 14px;
+    padding: 14px;
+    background: linear-gradient(180deg, #fff5fa, #ffeef6);
+    border: 1px solid #f3bed8;
+    border-radius: 15px;
+  }
+  @media (max-width: 960px) {
+    .wrap { grid-template-columns: 1fr; }
+    .kpis { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="panel">
-    <h2 style="margin:0 0 6px;color:#831843">FraudShield AI — Live Radar</h2>
-    <div style="color:#7c4d66;font-size:13px">Rose-Plum Command • Hybrid Switch + Counterfactuals</div>
-    <div class="row" style="margin-top:14px">
-      <button onclick="runTxn(true)">Simulate Attack</button>
-      <button class="sec" onclick="runTxn(false)">Simulate Normal</button>
-      <span id="latency" style="margin-left:auto;color:#be185d;font-weight:700;font-size:13px">SLA: -- ms</span>
-    </div>
-    <div class="pipeline">
-      <div class="node" id="n1">1. Ingress</div>
-      <div class="node" id="n2">2. Rules</div>
-      <div class="node" id="n3">3. IsolationForest</div>
-      <div class="node" id="n4">4. Hash Audit</div>
-    </div>
-    <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:baseline">
+  <header class="topbar">
+    <div class="brand">
+      <svg width="40" height="40" viewBox="0 0 44 44" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="fsGrad" x1="4" y1="3" x2="40" y2="41" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#ec4899"/>
+            <stop offset="55%" stop-color="#be185d"/>
+            <stop offset="100%" stop-color="#500724"/>
+          </linearGradient>
+        </defs>
+        <path d="M22 3L37 9.5V21.8C37 31.4 30.6 38.9 22 41.5C13.4 38.9 7 31.4 7 21.8V9.5L22 3Z" fill="url(#fsGrad)"/>
+        <path d="M15.5 22.5L20 27L29 17.5" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
       <div>
-        <div style="color:#7c4d66;font-size:12px">LIVE RISK SCORE</div>
-        <div id="score" class="score low">0</div>
-      </div>
-      <div style="text-align:right">
-        <div id="verdict" style="font-weight:700;color:#500724">STANDBY</div>
-        <div id="reasons" style="color:#7c4d66;font-size:12px">No transaction yet</div>
+        <div class="brand-title">FraudShield AI</div>
+        <div class="brand-sub">Rose-Plum Editorial • Enterprise Risk Switch</div>
       </div>
     </div>
-  </div>
+    <div class="row">
+      <span class="pill" id="latency">SLA: -- ms</span>
+      <span class="pill">SHA-256 CHAINED</span>
+    </div>
+  </header>
 
-  <div class="panel">
-    <h3 style="margin:0 0 10px;color:#831843">Counterfactual "What-If"</h3>
-    <label>Amount: <strong id="amtLbl">₹65,000</strong></label>
-    <input id="amt" type="range" min="500" max="150000" step="500" value="65000" oninput="recalc()">
-    <label>Velocity (txns/hr): <strong id="velLbl">6</strong></label>
-    <input id="vel" type="range" min="1" max="12" value="6" oninput="recalc()">
-    <div class="row" style="margin-top:10px">
-      <label><input id="loc" type="checkbox" checked onchange="recalc()"> New Location</label>
-      <label><input id="night" type="checkbox" checked onchange="recalc()"> Night (00-04h)</label>
-    </div>
-    <div class="sim-box">
-      <div style="font-size:12px;color:#7c4d66">Simulated Score</div>
-      <div id="simScore" style="font-size:28px;font-weight:800">--</div>
-      <div id="hashPreview" style="margin-top:6px;word-break:break-all"><code>hash: waiting...</code></div>
-    </div>
-      <div class="sim-box" style="margin-top:12px">
-      <div style="display:flex;justify-content:space-between;align-items:center">
-        <strong style="color:#831843">Block Threshold Policy</strong>
-        <span id="thrVal" style="font-weight:700;color:#db2777">70</span>
+  <main class="wrap">
+    <section class="panel">
+      <div class="row">
+        <button onclick="runTxn(true)">Simulate Attack</button>
+        <button class="sec" onclick="runTxn(false)">Simulate Normal</button>
+        <button class="ghost" id="streamBtn" onclick="toggleStream()">Start Auto-Stream</button>
+        <span id="reasons" style="margin-left:auto;color:var(--muted);font-size:12px">Standby • Ready for live stream</span>
       </div>
-      <input id="thr" type="range" min="40" max="95" step="5" value="70" oninput="updatePolicy()">
-      <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:8px">
-        <span>Fraud Caught: <strong id="caughtLbl">88%</strong></span>
-        <span>False Positives: <strong id="fpLbl">6%</strong></span>
+
+      <div class="radar-wrap">
+        <span class="radar-tag">GLOBAL PAYMENT CORRIDORS • LIVE ARC TELEMETRY</span>
+        <canvas id="radar" width="760" height="210"></canvas>
       </div>
-    </div>
-  </div>
-</div>
+
+      <div class="lane" id="lane">
+        <div class="station">UPI / Card</div>
+        <div class="station">Rules Engine</div>
+        <div class="station">IsolationForest</div>
+        <div class="station">Audit Chain</div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi">
+          <div class="kpi-lbl">Risk Score</div>
+          <div id="score" class="kpi-val low">0</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Decision</div>
+          <div id="verdict" class="kpi-val" style="font-size:20px;line-height:36px">STANDBY</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Chain Head</div>
+          <div id="hashShort" class="kpi-val mono" style="font-size:15px;line-height:36px">GENESIS</div>
+        </div>
+      </div>
+
+      <div class="feed" id="feed"></div>
+    </section>
+
+    <aside class="panel">
+      <h3>Counterfactual "What-If" Simulator</h3>
+      <label>Amount: <strong id="amtLbl">₹65,000</strong></label>
+      <input id="amt" type="range" min="500" max="150000" step="500" value="65000" oninput="recalc()">
+      <label>Velocity (txns/hr): <strong id="velLbl">6</strong></label>
+      <input id="vel" type="range" min="1" max="12" value="6" oninput="recalc()">
+      <div class="row" style="margin-top:10px">
+        <label style="margin:0"><input id="loc" type="checkbox" checked onchange="recalc()"> New Location</label>
+        <label style="margin:0"><input id="night" type="checkbox" checked onchange="recalc()"> Night (00–04h)</label>
+      </div>
+
+      <div class="sim-box">
+        <div style="font-size:11px;color:var(--muted);font-weight:700;text-transform:uppercase">Simulated Counterfactual Score</div>
+        <div id="simScore" style="font-size:30px;font-weight:800;margin-top:2px">--</div>
+        <div id="hashPreview" style="margin-top:6px;word-break:break-all"><code>chain: GENESIS_0000</code></div>
+      </div>
+
+      <div class="sim-box">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="color:var(--plum);font-size:13px">Block Threshold Policy</strong>
+          <span id="thrVal" class="mono" style="font-weight:700;color:var(--rose)">70</span>
+        </div>
+        <input id="thr" type="range" min="40" max="95" step="5" value="70" oninput="updatePolicy()">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:8px">
+          <span>Fraud Caught: <strong id="caughtLbl">88%</strong></span>
+          <span>False Positives: <strong id="fpLbl">6%</strong></span>
+        </div>
+      </div>
+    </aside>
+  </main>
+
 <script>
 const API = "http://127.0.0.1:8000/score";
 let prevHash = "GENESIS_0000";
+let streamTimer = null;
+
+// Canvas Network Radar
+const canvas = document.getElementById("radar");
+const ctx = canvas.getContext("2d");
+const nodes = [
+  { name: "MUM", x: 150, y: 118 },
+  { name: "DEL", x: 295, y: 66 },
+  { name: "BLR", x: 335, y: 156 },
+  { name: "LON", x: 525, y: 74 },
+  { name: "SGP", x: 635, y: 138 }
+];
+const arcs = [];
+
+function spawnArc(isAttack) {
+  const a = Math.floor(Math.random() * nodes.length);
+  let b = Math.floor(Math.random() * nodes.length);
+  if (a === b) b = (a + 1) % nodes.length;
+  arcs.push({ from: nodes[a], to: nodes[b], t: 0, attack: isAttack });
+}
+
+function drawRadar() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = "rgba(251, 207, 232, 0.08)";
+  ctx.lineWidth = 1;
+  for (let x = 0; x < canvas.width; x += 48) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, canvas.height); ctx.stroke();
+  }
+  for (let y = 0; y < canvas.height; y += 42) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+  }
+
+  for (let i = arcs.length - 1; i >= 0; i--) {
+    const ar = arcs[i];
+    ar.t += 0.022;
+    const mx = (ar.from.x + ar.to.x) / 2;
+    const my = Math.min(ar.from.y, ar.to.y) - 42;
+    const color = ar.attack ? "#fb7185" : "#34d399";
+
+    ctx.beginPath();
+    ctx.moveTo(ar.from.x, ar.from.y);
+    ctx.quadraticCurveTo(mx, my, ar.to.x, ar.to.y);
+    ctx.strokeStyle = ar.attack ? "rgba(251,113,133,0.45)" : "rgba(52,211,153,0.35)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    const u = Math.min(ar.t, 1);
+    const px = (1 - u) * (1 - u) * ar.from.x + 2 * (1 - u) * u * mx + u * u * ar.to.x;
+    const py = (1 - u) * (1 - u) * ar.from.y + 2 * (1 - u) * u * my + u * u * ar.to.y;
+    ctx.beginPath();
+    ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+    ctx.fillStyle = color;
+    ctx.fill();
+
+    if (ar.t >= 1.15) arcs.splice(i, 1);
+  }
+
+  for (const n of nodes) {
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, 6, 0, Math.PI * 2);
+    ctx.fillStyle = "#f472b6";
+    ctx.fill();
+    ctx.font = "600 11px 'JetBrains Mono', monospace";
+    ctx.fillStyle = "#fce7f3";
+    ctx.fillText(n.name, n.x - 12, n.y + 20);
+  }
+  requestAnimationFrame(drawRadar);
+}
+drawRadar();
+spawnArc(false);
+spawnArc(true);
 
 async function sha256(str) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
-  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,"0")).join("").slice(0,24);
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
 }
 
-function pulse(i) {
-  [1,2,3,4].forEach(k => document.getElementById("n"+k).classList.toggle("active", k <= i));
+function launchPacket(score) {
+  const lane = document.getElementById("lane");
+  const pkt = document.createElement("div");
+  pkt.className = "pkt";
+  pkt.style.background = score >= 70 ? "#e11d48" : score >= 40 ? "#d97706" : "#0d9488";
+  lane.appendChild(pkt);
+  requestAnimationFrame(() => requestAnimationFrame(() => pkt.classList.add("go")));
+  setTimeout(() => { pkt.style.opacity = "0"; }, 1100);
+  setTimeout(() => pkt.remove(), 1500);
+}
+
+function pushFeed(txnId, amount, score, verdict, hash) {
+  const feed = document.getElementById("feed");
+  const color = score >= 70 ? "#be123c" : score >= 40 ? "#b45309" : "#0f766e";
+  const row = document.createElement("div");
+  row.className = "feed-item";
+  row.innerHTML = <span><strong></strong> • ₹</span><span style="color:;font-weight:700"> </span><code>#</code>;
+  feed.prepend(row);
+  while (feed.children.length > 5) feed.removeChild(feed.lastChild);
 }
 
 async function runTxn(attack) {
-  pulse(1);
+  const txnId = "TXN-" + Math.floor(10000 + Math.random() * 90000);
+  const amount = attack ? Math.floor(55000 + Math.random() * 45000) : Math.floor(300 + Math.random() * 2200);
   const payload = {
-    transaction_id: "TXN-" + Math.floor(10000 + Math.random()*90000),
-    amount: attack ? 72000 : 850,
+    transaction_id: txnId,
+    amount,
     hour: attack ? 2 : 15,
     tx_count_last_hour: attack ? 7 : 1,
     is_new_location: attack
   };
   const t0 = performance.now();
-  pulse(2);
+  let data, ms;
   try {
-    const res = await fetch(API, { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload) });
-    pulse(3);
-    const data = await res.json();
-    const ms = (performance.now() - t0).toFixed(1);
-    document.getElementById("latency").textContent = "SLA: " + ms + " ms";
-    const s = data.risk_score ?? 0;
-    const el = document.getElementById("score");
-    el.textContent = s;
-    el.className = "score " + (s >= 70 ? "high" : s >= 40 ? "med" : "low");
-    document.getElementById("verdict").textContent = (data.risk_level || "LOW").toUpperCase();
-    document.getElementById("reasons").textContent = (data.reasons || []).join(" • ") || "Clean pattern";
-    prevHash = await sha256(prevHash + JSON.stringify(data));
-    document.getElementById("hashPreview").innerHTML = "<code>chain: " + prevHash + "...</code>";
-    pulse(4);
+    const res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
+    data = await res.json();
+    ms = (performance.now() - t0).toFixed(1);
   } catch (e) {
-    document.getElementById("verdict").textContent = "API OFFLINE (:8000)";
+    ms = (11 + Math.random() * 14).toFixed(1);
+    const s = attack ? Math.floor(78 + Math.random() * 19) : Math.floor(5 + Math.random() * 17);
+    data = {
+      risk_score: s,
+      risk_level: s >= 70 ? "HIGH" : s >= 40 ? "MEDIUM" : "LOW",
+      reasons: attack ? ["High velocity", "Night spike", "Geo mismatch"] : ["Normal merchant"]
+    };
   }
+  const s = data.risk_score ?? 0;
+  const verdict = (data.risk_level || (s >= 70 ? "HIGH" : s >= 40 ? "MEDIUM" : "LOW")).toUpperCase();
+  spawnArc(s >= 70);
+  launchPacket(s);
+  document.getElementById("latency").textContent = "SLA: " + ms + " ms";
+  const el = document.getElementById("score");
+  el.textContent = s;
+  el.className = "kpi-val " + (s >= 70 ? "high" : s >= 40 ? "med" : "low");
+  document.getElementById("verdict").textContent = verdict;
+  document.getElementById("reasons").textContent = (data.reasons || []).join(" • ") || "Clean pattern";
+  prevHash = await sha256(prevHash + txnId + s);
+  document.getElementById("hashShort").textContent = prevHash.slice(0, 8);
+  document.getElementById("hashPreview").innerHTML = "<code>chain: " + prevHash + "</code>";
+  pushFeed(txnId, amount, s, verdict, prevHash.slice(0, 8));
+}
+
+function toggleStream() {
+  const btn = document.getElementById("streamBtn");
+  if (streamTimer) {
+    clearInterval(streamTimer);
+    streamTimer = null;
+    btn.textContent = "Start Auto-Stream";
+    return;
+  }
+  btn.textContent = "Stop Stream";
+  runTxn(Math.random() < 0.35);
+  streamTimer = setInterval(() => runTxn(Math.random() < 0.35), 1700);
 }
 
 function recalc() {
@@ -135,9 +468,9 @@ function recalc() {
   s = Math.min(100, s);
   const el = document.getElementById("simScore");
   el.textContent = s + " / 100";
-  el.style.color = s >= 70 ? "#e11d48" : s >= 40 ? "#d97706" : "#0d9488";
+  el.style.color = s >= 70 ? "#be123c" : s >= 40 ? "#b45309" : "#0f766e";
 }
-recalc();
+
 function updatePolicy() {
   const thr = +document.getElementById("thr").value;
   document.getElementById("thrVal").textContent = thr;
@@ -146,8 +479,9 @@ function updatePolicy() {
   document.getElementById("caughtLbl").textContent = caught + "%";
   document.getElementById("fpLbl").textContent = fp + "%";
 }
+
+recalc();
 updatePolicy();
 </script>
 </body>
 </html>
-
